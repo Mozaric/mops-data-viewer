@@ -1,0 +1,4 @@
+data/manifest.json
+.~lock.*
+__pycache__/
+_site/

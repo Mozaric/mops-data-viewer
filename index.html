@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>公開資訊觀測站資料瀏覽</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>公開資訊觀測站資料瀏覽</h1>
+  <nav>
+    <a href="#notes">筆記</a>
+    <a href="#data">資料表</a>
+  </nav>
+</header>
+
+<main id="notes" hidden>
+  <article>
+    <h2>筆記</h2>
+    <p class="path"><b>查詢路徑</b>公開資訊觀測站 ＞ 彙總報表 ＞ 公司治理 ＞ 員工福利及薪酬統計</p>
+    <p class="path"><b>網站網址</b><a href="https://mops.twse.com.tw/mops/#/web/home" target="_blank" rel="noopener">https://mops.twse.com.tw/mops/#/web/home</a></p>
+
+    <h3>一、資料表簡介</h3>
+    <table class="compare">
+      <thead>
+        <tr><td></td><th>「財務報告附註揭露之員工福利(薪資)資訊」</th><th>「非擔任主管職務之全時員工薪資資訊」</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>核心用途</th><td>看公司「賺不賺錢、肯不肯發、贏不贏同業」。</td><td>看「一般基層正職員工」的真實薪資水準。</td></tr>
+        <tr><th>統計對象</th><td>全體員工（包含高階主管、海外員工、兼職人員）。</td><td>僅限在臺灣的一般全職員工（排除擔任主管職務的經理人與兼職、工讀人員）。</td></tr>
+        <tr><th>公布時間</th><td>每年 6 月初。</td><td>每年 6 月底。</td></tr>
+        <tr><th>主要盲點</th><td>無「員工薪資-中位數」，容易被高層薪資拉高，或被大量兼職人員拉低。</td><td>不含經理人與兼職人員，無法反映全公司的薪資。（已提供「每股盈餘」與「同業公司資訊」）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>二、實戰使用步驟（黃金交叉檢視法）</h3>
+    <h4>第一步：先看「財務報告附註揭露之員工福利(薪資)資訊」，篩選「賺錢且大方」的公司</h4>
+    <ul>
+      <li><b>確認是否願意分享利潤</b>：同時看「公司年度資訊-每股盈餘」與「公司年度資訊-平均員工薪資費用-調整變動情形(%)」。若「每股盈餘」成長且「調整變動情形(%)」為正，代表有發獎金或調薪；若大賺卻不調薪則為警訊。</li>
+      <li><b>確認薪資是否贏過同業</b>：比較「公司年度資訊-平均員工薪資費用」與「同產業公司-平均員工薪資費用」，高於同業代表給薪較大方。</li>
+      <li><b>名詞區分</b>：「員工福利費用」已包含「員工薪資費用」加上勞工保險、全民健康保險與 6% 退休金，評估實際待遇看「員工薪資費用」即可。</li>
+    </ul>
+    <h4>第二步：再看「非擔任主管職務之全時員工薪資資訊」，確認「基層真的領得到」</h4>
+    <ul>
+      <li><b>看「員工薪資-中位數」</b>：排除老闆與主管後，排在公司最中間那位正職員工的實際年薪（最貼近真實待遇）。</li>
+      <li><b>比對「員工薪資-平均數」與「員工薪資-中位數」</b>：兩者接近代表薪資分配平均；若「員工薪資-平均數」遠高於「員工薪資-中位數」，代表內部薪資兩極化嚴重（獎金集中在少數人身上）。</li>
+    </ul>
+
+    <h3>三、常見迷思備忘</h3>
+    <ul>
+      <li><b>兩張資料表相減不等於主管薪資</b>：因為兩者還差了「兼職人員」與「海外子公司人員」，直接相減會失真。</li>
+      <li><b>高階主管薪資查詢處</b>：至「單一公司 ＞ 電子文件下載 ＞ 年報及股東會相關資料」下載各公司年報，查看總經理及副總經理的酬金。</li>
+      <li><b>董事與監察人酬金查詢處</b>：「彙總報表 ＞ 公司治理 ＞ 公司酬金資訊 ＞ 公司損益與董監事酬金關聯性 ＞ 董監事酬金關聯性」。</li>
+    </ul>
+  </article>
+</main>
+
+<main id="data" hidden>
+  <div class="controls">
+    <label class="wide">文件名稱<select id="doc"></select></label>
+    <label>年度<select id="year"></select></label>
+    <span class="divider"></span>
+    <label>搜尋<input id="search" type="search" placeholder="公司代號或名稱"></label>
+    <label>市場別<select id="market"></select></label>
+    <label>產業別<select id="industry"></select></label>
+    <label>最低員工人數<input id="headcount" type="number" min="0" step="50" placeholder="不限"></label>
+  </div>
+  <fieldset><legend>顯示區塊</legend><div id="groups"></div></fieldset>
+  <p id="status" role="status"></p>
+  <div id="scroller" tabindex="0" aria-label="資料表"><table id="grid"><thead></thead><tbody></tbody></table></div>
+</main>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

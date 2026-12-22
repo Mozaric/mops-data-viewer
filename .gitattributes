@@ -1,0 +1,2 @@
+# Keep the official files byte-for-byte
+data/*.csv -text
